@@ -7,11 +7,15 @@ import { LeftSidebar } from "@/components/left-sidebar";
 import ImageGenerationLoading from "@/components/image-generation";
 import { AIPromptInput } from "@/components/prompt-input";
 import { RightSidebar } from "@/components/right-sidebar";
-import { ChangeEvent, useRef, useState } from "react";
+import { ChangeEvent, useRef } from "react";
+import { useEditorStore } from "@/store/useEditor";
 
 export default function Home() {
   const fileRef = useRef<HTMLInputElement>(null);
-  const [image, setImage] = useState("");
+
+  const editorStore = useEditorStore();
+
+  const { image, setImage } = editorStore;
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
