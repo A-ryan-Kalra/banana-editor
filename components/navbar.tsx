@@ -6,8 +6,10 @@ import { Button } from "@/components/ui/button";
 import { Download, History, Redo, Undo, Upload, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { useEditorStore } from "@/store/useEditor";
 
 export function Navbar() {
+  const { undo, redo, historyIndex, history } = useEditorStore();
   return (
     <header className="h-16 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between px-4 shrink-0 z-50">
       {/* Left: Branding */}
@@ -39,6 +41,8 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
+            onClick={undo}
+            disabled={historyIndex <= 0}
             className="h-8 w-8 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
           >
             <Undo size={15} />
@@ -49,6 +53,8 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
+            onClick={redo}
+            disabled={historyIndex >= history.length - 1}
             className="h-8 w-8 text-zinc-400 hover:text-zinc-100 hover:bg-zinc-800"
           >
             <Redo size={15} />

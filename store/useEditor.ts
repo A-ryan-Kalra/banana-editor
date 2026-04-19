@@ -11,11 +11,33 @@ type EditorState = {
   setImage: (imgeData: string) => void;
   generateEdit: () => Promise<void>;
   setPrompt: (prompt: string) => void;
+  undo: () => void;
+  redo: () => void;
 };
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
     history: [],
+    undo: () => {
+      const state = get();
+      if (state.historyIndex > 0) {
+        const newIndex = state.historyIndex - 1;
+        set({
+          historyIndex: newIndex,
+          image: state.history[newIndex],
+        });
+      }
+    },
+    redo: () => {
+      const state = get();
+      if (state.historyIndex < state.history.length - 1) {
+        const newIndex = state.historyIndex + 1;
+        set({
+          historyIndex: newIndex,
+          image: state.history[newIndex],
+        });
+      }
+    },
     historyIndex: 0,
     setHistoryIndex: (index: number) => {
       const state = get();
