@@ -13,12 +13,13 @@ import {
 import { useEditorStore } from "@/store/useEditor";
 
 export const RightSidebar = () => {
-  const { history, historyIndex, setHistoryIndex, setImage, setHistory } =
+  const { history, historyIndex, setHistoryIndex, setHistory, image } =
     useEditorStore();
 
   function clearHistory() {
     if (history.length > 0) {
-      setHistory([]);
+      const currentImage = image as string;
+      setHistory([currentImage]);
       setHistoryIndex(0);
     }
   }

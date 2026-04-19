@@ -15,7 +15,7 @@ export default function Home() {
 
   const editorStore = useEditorStore();
 
-  const { image, setImage } = editorStore;
+  const { image, setImage, showHistory } = editorStore;
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -43,7 +43,6 @@ export default function Home() {
         <div className="flex-1 flex min-h-0 overflow-hidden">
           {/* LEFT COLUMN */}
           <LeftSidebar />
-
           {/* MIDDLE COLUMN */}
           <main className="flex-1 flex flex-col min-w-0 bg-zinc-900/50 relative">
             {/* CANVAS AREA */}
@@ -107,9 +106,8 @@ export default function Home() {
               <AIPromptInput />
             </div>
           </main>
-
           {/* RIGHT COLUMNS EDIT HISTORY */}
-          <RightSidebar />
+          {showHistory && <RightSidebar />}
         </div>
       </div>
     </>

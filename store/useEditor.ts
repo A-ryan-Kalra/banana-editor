@@ -6,6 +6,8 @@ type EditorState = {
   prompt: string;
   history: string[];
   historyIndex: number;
+  showHistory: boolean;
+  setShowHistory: () => void;
   setHistoryIndex: (index: number) => void;
   setHistory: (history: string[]) => void;
   setImage: (imgeData: string) => void;
@@ -17,7 +19,12 @@ type EditorState = {
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
+    showHistory: false,
     history: [],
+    setShowHistory: () => {
+      const state = get();
+      set({ showHistory: !state.showHistory });
+    },
     undo: () => {
       const state = get();
       if (state.historyIndex > 0) {
