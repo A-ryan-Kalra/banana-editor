@@ -16,15 +16,12 @@ export async function POST(request: Request) {
   const { imageBase64, prompt } = await request.json();
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  console.log({
-    mimeType: getMimeType(imageBase64),
-    data: cleanBase64Image(imageBase64),
-  });
+
   /* 
     const imagePath = "path/to/cat_image.png";
     const imageData = fs.readFileSync(imagePath);
     const base64Image = imageData.toString("base64");
-     */
+  */
 
   const parts = [
     {
@@ -52,12 +49,15 @@ export async function POST(request: Request) {
         // console.log(part.text);
       } else if (part.inlineData) {
         const imageData = part.inlineData.data;
-        const buffer = Buffer.from(imageData as string, "base64");
-        fs.writeFileSync("gemini-native-image.png", buffer);
-        console.log("Image saved as gemini-native-image.png");
+        // const buffer = Buffer.from(imageData as string, "base64");
+        // fs.writeFileSync("gemini-native-image.png", buffer);
+        // console.log("Image saved as gemini-native-image.png");
+        return NextResponse.json({
+          result: `data:image/png;base64,${imageData}`,
+        });
       }
     }
   }
 
-  return NextResponse.json({ imageBase64, prompt });
+  return NextResponse.json({ message: "Failed to generate the result." });
 }
