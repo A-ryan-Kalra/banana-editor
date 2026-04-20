@@ -20,13 +20,14 @@ type EditorState = {
   setPrompt: (prompt: string) => void;
   undo: () => void;
   redo: () => void;
+  applyFilter: (prompt: string) => void;
 };
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
     isLoading: false,
     userFiles: [],
-    showHistory: false,
+    showHistory: true,
     history: [],
     historyIndex: 0,
     prompt: "",
@@ -85,6 +86,45 @@ export const useEditorStore = create<EditorState>()(
             imageBase64: state.image,
             prompt: state.prompt,
             userFiles: state.userFiles,
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error("Failed to generate.");
+        }
+        const data = await res.json();
+        const clonedHistory = [...state.history, data.result];
+        set(() => ({
+          image: data.result,
+          history: clonedHistory,
+          historyIndex: clonedHistory.length - 1,
+          isLoading: false,
+        }));
+      } catch (error) {
+        state.setIsLoading(false);
+        console.error(error);
+      }
+    },
+    applyFilter: async (prompt: string) => {
+      const finalPrompt = `
+      ${prompt}
+      TECHANICAL CONSTRAINTS:
+      1. STRICTLY PRESERVE COMPOSITION: Do not change the subject's pose, the camera angle, or the placement.
+      2. OUTPUT FORMAT: This is a style transfer. Keep the underlying structure of the image identical to the original, only chaning the texture, lighting, and colors to match the requested style.
+      `;
+      const state = get();
+
+      state.setIsLoading(true);
+
+      try {
+        const res = await fetch("/api/edit-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            imageBase64: state.image,
+            prompt: finalPrompt,
           }),
         });
 
