@@ -127,7 +127,7 @@ export const AIPromptInput = () => {
     setPrompt(message.text);
     setUserFiles(message.files);
     setStatus("submitted");
-    generateEdit();
+    generateEdit({ prompt: message.text, userFiles: message.files });
 
     console.log("Submitting message:", message);
 

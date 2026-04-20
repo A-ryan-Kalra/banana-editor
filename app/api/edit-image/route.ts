@@ -13,7 +13,7 @@ function cleanBase64Image(dataUrl: string): string {
 }
 
 export async function POST(request: Request) {
-  const { imageBase64, prompt, userFiles } = await request.json();
+  const { imageBase64, prompt, userFiles, aspectRatio } = await request.json();
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -43,6 +43,13 @@ export async function POST(request: Request) {
     model: "gemini-3.1-flash-image-preview",
     // model: "gemini-3-pro-image-preview",
     contents: parts,
+    ...(aspectRatio && {
+      config: {
+        imageConfig: {
+          aspectRatio,
+        },
+      },
+    }),
   });
 
   const content = response?.candidates?.[0]?.content;

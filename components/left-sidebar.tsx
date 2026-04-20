@@ -27,7 +27,7 @@ import { ToolButton } from "@/components//tool-button";
 import { useEditorStore } from "@/store/useEditor";
 
 export const LeftSidebar = () => {
-  const { applyFilter, isLoading } = useEditorStore();
+  const { applyFilter, isLoading, applyExpansion } = useEditorStore();
   return (
     <aside className="hidden md:flex w-80 flex-col border-r border-zinc-800 bg-zinc-950/50 z-20 shrink-0 h-full">
       <ScrollArea className="h-full w-full">
@@ -177,8 +177,10 @@ export const LeftSidebar = () => {
                         icon={r.icon}
                         label={r.label}
                         desc={r.desc}
-                        onClick={() => {}}
-                        disabled={true}
+                        onClick={() => {
+                          applyExpansion(r.aspectRatio);
+                        }}
+                        disabled={false}
                       />
                     ))}
                   </div>

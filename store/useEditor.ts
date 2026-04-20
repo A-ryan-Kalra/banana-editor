@@ -16,11 +16,16 @@ type EditorState = {
   setHistoryIndex: (index: number) => void;
   setHistory: (history: string[]) => void;
   setImage: (imgeData: string) => void;
-  generateEdit: () => Promise<void>;
+  generateEdit: (payload: {
+    prompt: string;
+    userFiles?: FileUIPart[];
+    aspectRatio?: string;
+  }) => Promise<void>;
   setPrompt: (prompt: string) => void;
   undo: () => void;
   redo: () => void;
   applyFilter: (prompt: string) => void;
+  applyExpansion: (aspectRatio: string) => void;
 };
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
@@ -31,7 +36,23 @@ export const useEditorStore = create<EditorState>()(
     history: [],
     historyIndex: 0,
     prompt: "",
+    applyExpansion: async (aspectRatio: string) => {
+      const state = get();
+      if (!state.image) return;
 
+      const baseInstruction = `High-fidelity outpainting. Analyze the visual context of the original image and seamlessly extend the scenery into the empty areas. Ensure the person's face and features remain completely unchanged.
+      `;
+
+      const techanicalConstraint = `Strictly maintain the continuity of existing lines, horizon, textures, lighting, and
+perspective. The transition must be invisible. Do not alter the style or content of the original center image.`;
+
+      const userContext = state.prompt
+        ? `Additional context/subject for extension: ${state.prompt}`
+        : ``;
+      const finalPrompt = `${baseInstruction} ${techanicalConstraint} ${userContext}`;
+
+      state.generateEdit({ prompt: finalPrompt, aspectRatio });
+    },
     setUserFiles: (files: FileUIPart[]) => {
       return set({ userFiles: files });
     },
@@ -71,7 +92,7 @@ export const useEditorStore = create<EditorState>()(
     setImage: (imageData: string) =>
       set(() => ({ image: imageData, history: [imageData] })),
     setHistory: (history: string[]) => set({ history }),
-    generateEdit: async () => {
+    generateEdit: async (props) => {
       const state = get();
 
       state.setIsLoading(true);
@@ -84,8 +105,7 @@ export const useEditorStore = create<EditorState>()(
           },
           body: JSON.stringify({
             imageBase64: state.image,
-            prompt: state.prompt,
-            userFiles: state.userFiles,
+            ...props,
           }),
         });
 
@@ -115,34 +135,10 @@ export const useEditorStore = create<EditorState>()(
       const state = get();
 
       state.setIsLoading(true);
-
-      try {
-        const res = await fetch("/api/edit-image", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            imageBase64: state.image,
-            prompt: finalPrompt,
-          }),
-        });
-
-        if (!res.ok) {
-          throw new Error("Failed to generate.");
-        }
-        const data = await res.json();
-        const clonedHistory = [...state.history, data.result];
-        set(() => ({
-          image: data.result,
-          history: clonedHistory,
-          historyIndex: clonedHistory.length - 1,
-          isLoading: false,
-        }));
-      } catch (error) {
-        state.setIsLoading(false);
-        console.error(error);
-      }
+      state.generateEdit({
+        prompt: finalPrompt,
+        // userFiles: state.image as string,
+      });
     },
     setPrompt: (prompt) => set(() => ({ prompt })),
   })),
