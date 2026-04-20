@@ -9,8 +9,15 @@ import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/store/useEditor";
 
 export function Navbar() {
-  const { undo, redo, historyIndex, history, setShowHistory, showHistory } =
+  const { undo, redo, historyIndex, history, setShowHistory, image } =
     useEditorStore();
+
+  const handleDownload = () => {
+    const link = document.createElement("a");
+    link.download = `banana-editor-${Date.now()}.png`;
+    link.href = image as string;
+    link.click();
+  };
 
   return (
     <header className="h-16 bg-zinc-950 border-b border-zinc-800 flex items-center justify-between px-4 shrink-0 z-50">
@@ -79,6 +86,8 @@ export function Navbar() {
 
           <Button
             variant="default"
+            disabled={!image}
+            onClick={handleDownload}
             size="sm"
             className="h-9 bg-yellow-500 text-zinc-950 hover:bg-yellow-400 font-bold px-2.5 md:px-4"
           >
