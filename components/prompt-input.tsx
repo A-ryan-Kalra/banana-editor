@@ -29,15 +29,12 @@ import {
   PromptInputButton,
   PromptInputFooter,
   type PromptInputMessage,
-  PromptInputProvider,
   PromptInputSubmit,
   PromptInputTextarea,
   PromptInputTools,
   usePromptInputAttachments,
-  usePromptInputController,
 } from "@/components/ai-elements/prompt-input";
-import { Button } from "@/components/ui/button";
-import { ButtonGroup } from "@/components/ui/button-group";
+
 import { useEditorStore } from "@/store/useEditor";
 import { CheckIcon, GlobeIcon } from "lucide-react";
 import { useState } from "react";
@@ -107,7 +104,7 @@ const PromptInputAttachmentsDisplay = () => {
 };
 
 export const AIPromptInput = () => {
-  const { setPrompt, generateEdit } = useEditorStore();
+  const { setPrompt, generateEdit, isLoading } = useEditorStore();
   const [model, setModel] = useState<string>(models[0].id);
   const [modelSelectorOpen, setModelSelectorOpen] = useState(false);
   const [status, setStatus] = useState<
@@ -117,6 +114,8 @@ export const AIPromptInput = () => {
   const selectedModelData = models.find((m) => m.id === model);
 
   const handleSubmit = (message: PromptInputMessage) => {
+    if (isLoading) return;
+
     const hasText = Boolean(message.text);
     const hasAttachments = Boolean(message.files?.length);
 
@@ -128,7 +127,7 @@ export const AIPromptInput = () => {
 
     setStatus("submitted");
     generateEdit();
-    // eslint-disable-next-line no-console
+
     console.log("Submitting message:", message);
 
     setTimeout(() => {

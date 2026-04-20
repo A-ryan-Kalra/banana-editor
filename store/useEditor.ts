@@ -7,6 +7,8 @@ type EditorState = {
   history: string[];
   historyIndex: number;
   showHistory: boolean;
+  isLoading: boolean;
+  setIsLoading: (loading: boolean) => void;
   setShowHistory: () => void;
   setHistoryIndex: (index: number) => void;
   setHistory: (history: string[]) => void;
@@ -19,6 +21,7 @@ type EditorState = {
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
+    isLoading: false,
     showHistory: false,
     history: [],
     setShowHistory: () => {
@@ -34,6 +37,9 @@ export const useEditorStore = create<EditorState>()(
           image: state.history[newIndex],
         });
       }
+    },
+    setIsLoading: (loading: boolean) => {
+      return set({ isLoading: loading });
     },
     redo: () => {
       const state = get();
@@ -57,27 +63,35 @@ export const useEditorStore = create<EditorState>()(
     generateEdit: async () => {
       const state = get();
 
-      const res = await fetch("/api/edit-image", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          imageBase64: state.image,
-          prompt: state.prompt,
-        }),
-      });
+      state.setIsLoading(true);
 
-      if (!res.ok) {
-        throw new Error("Failed to generate.");
+      try {
+        const res = await fetch("/api/edit-image", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            imageBase64: state.image,
+            prompt: state.prompt,
+          }),
+        });
+
+        if (!res.ok) {
+          throw new Error("Failed to generate.");
+        }
+        const data = await res.json();
+        const clonedHistory = [...state.history, data.result];
+        set(() => ({
+          image: data.result,
+          history: clonedHistory,
+          historyIndex: clonedHistory.length - 1,
+          isLoading: false,
+        }));
+      } catch (error) {
+        state.setIsLoading(false);
+        console.error(error);
       }
-      const data = await res.json();
-      const clonedHistory = [...state.history, data.result];
-      set(() => ({
-        image: data.result,
-        history: clonedHistory,
-        historyIndex: clonedHistory.length - 1,
-      }));
     },
     setPrompt: (prompt) => set(() => ({ prompt })),
   })),

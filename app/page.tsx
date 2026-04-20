@@ -15,7 +15,7 @@ export default function Home() {
 
   const editorStore = useEditorStore();
 
-  const { image, setImage, showHistory } = editorStore;
+  const { image, setImage, showHistory, isLoading } = editorStore;
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -98,7 +98,7 @@ export default function Home() {
               </div>
 
               {/* render when image in generating */}
-              {/* <ImageGenerationLoading /> */}
+              {isLoading && <ImageGenerationLoading />}
             </div>
 
             {/* PROMPT INPUT AREA */}
