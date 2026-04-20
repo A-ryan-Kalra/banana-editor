@@ -1,3 +1,4 @@
+import { FileUIPart } from "ai";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
 
@@ -8,6 +9,8 @@ type EditorState = {
   historyIndex: number;
   showHistory: boolean;
   isLoading: boolean;
+  userFiles: FileUIPart[];
+  setUserFiles: (files: FileUIPart[]) => void;
   setIsLoading: (loading: boolean) => void;
   setShowHistory: () => void;
   setHistoryIndex: (index: number) => void;
@@ -22,8 +25,15 @@ export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
     isLoading: false,
+    userFiles: [],
     showHistory: false,
     history: [],
+    historyIndex: 0,
+    prompt: "",
+
+    setUserFiles: (files: FileUIPart[]) => {
+      return set({ userFiles: files });
+    },
     setShowHistory: () => {
       const state = get();
       set({ showHistory: !state.showHistory });
@@ -51,12 +61,12 @@ export const useEditorStore = create<EditorState>()(
         });
       }
     },
-    historyIndex: 0,
+
     setHistoryIndex: (index: number) => {
       const state = get();
       return set({ historyIndex: index, image: state.history[index] });
     },
-    prompt: "",
+
     setImage: (imageData: string) =>
       set(() => ({ image: imageData, history: [imageData] })),
     setHistory: (history: string[]) => set({ history }),
@@ -74,6 +84,7 @@ export const useEditorStore = create<EditorState>()(
           body: JSON.stringify({
             imageBase64: state.image,
             prompt: state.prompt,
+            userFiles: state.userFiles,
           }),
         });
 

@@ -91,7 +91,7 @@ export function Navbar() {
             size="sm"
             className="h-9 bg-yellow-500 text-zinc-950 hover:bg-yellow-400 font-bold px-2.5 md:px-4"
           >
-            <span className="hidden md:inline">Export</span>
+            <span className="hidden md:inline">Download</span>
             <Download size={14} className="md:ml-2" />
           </Button>
         </div>

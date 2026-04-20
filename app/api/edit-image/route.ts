@@ -13,15 +13,9 @@ function cleanBase64Image(dataUrl: string): string {
 }
 
 export async function POST(request: Request) {
-  const { imageBase64, prompt } = await request.json();
+  const { imageBase64, prompt, userFiles } = await request.json();
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-
-  /* 
-    const imagePath = "path/to/cat_image.png";
-    const imageData = fs.readFileSync(imagePath);
-    const base64Image = imageData.toString("base64");
-  */
 
   const parts = [
     {
@@ -35,6 +29,16 @@ export async function POST(request: Request) {
     },
   ];
 
+  if (userFiles && Array.isArray(userFiles) && userFiles.length) {
+    const processFiles = userFiles.map((file) => ({
+      inlineData: {
+        mimeType: getMimeType(file.url),
+        data: cleanBase64Image(file.url),
+      },
+    }));
+
+    parts.push(...processFiles);
+  }
   const response = await ai.models.generateContent({
     model: "gemini-3.1-flash-image-preview",
     // model: "gemini-3-pro-image-preview",
@@ -49,9 +53,7 @@ export async function POST(request: Request) {
         // console.log(part.text);
       } else if (part.inlineData) {
         const imageData = part.inlineData.data;
-        // const buffer = Buffer.from(imageData as string, "base64");
-        // fs.writeFileSync("gemini-native-image.png", buffer);
-        // console.log("Image saved as gemini-native-image.png");
+
         return NextResponse.json({
           result: `data:image/png;base64,${imageData}`,
         });
