@@ -33,6 +33,8 @@ export const LeftSidebar = () => {
     applyExpansion,
     setSelectedTool,
     selectedTool,
+    setBrushSize,
+    brushSize,
   } = useEditorStore();
 
   return (
@@ -94,11 +96,14 @@ export const LeftSidebar = () => {
 
               {/* Custom styled slider to force yellow theme regardless of global primary color */}
               <Slider
-                defaultValue={[10]}
+                defaultValue={[brushSize]}
                 max={100}
                 min={5}
                 step={1}
-                onValueChange={() => {}}
+                value={[brushSize]}
+                onValueChange={(value) => {
+                  setBrushSize(value[0]);
+                }}
                 className="py-2 [&>.relative>.absolute]:bg-yellow-500 **:[[role=slider]]:border-yellow-500 **:[[role=slider]]:bg-zinc-950 **:[[role=slider]]:ring-offset-zinc-950 **:[[role=slider]]:focus-visible:ring-yellow-500"
               />
             </div>

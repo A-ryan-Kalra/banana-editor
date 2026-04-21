@@ -8,10 +8,14 @@ type EditorState = {
   prompt: string;
   history: string[];
   historyIndex: number;
+  brushSize: number;
+  setBrushSize: (size: number) => void;
   showHistory: boolean;
   isLoading: boolean;
+  mask: string | null;
   userFiles: FileUIPart[];
   selectedTool: ToolType;
+  setMask: (mask: string) => void;
   setSelectedTool: (tool: ToolType) => void;
   setUserFiles: (files: FileUIPart[]) => void;
   setIsLoading: (loading: boolean) => void;
@@ -35,10 +39,13 @@ export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
     isLoading: false,
+    setMask: (mask) => set({ mask }),
     selectedTool: ToolType.MOVE,
     setSelectedTool: (tool: ToolType) => {
       set({ selectedTool: tool });
     },
+    brushSize: 20,
+    setBrushSize: (size) => set({ brushSize: size }),
     userFiles: [],
     showHistory: true,
     history: [],
