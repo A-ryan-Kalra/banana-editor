@@ -13,7 +13,8 @@ function cleanBase64Image(dataUrl: string): string {
 }
 
 export async function POST(request: Request) {
-  const { imageBase64, prompt, userFiles, aspectRatio } = await request.json();
+  const { imageBase64, prompt, userFiles, aspectRatio, maskBase64 } =
+    await request.json();
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -28,6 +29,15 @@ export async function POST(request: Request) {
       },
     },
   ];
+
+  if (maskBase64) {
+    parts.push({
+      inlineData: {
+        mimeType: "image/png",
+        data: cleanBase64Image(maskBase64),
+      },
+    });
+  }
 
   if (userFiles && Array.isArray(userFiles) && userFiles.length) {
     const processFiles = userFiles.map((file) => ({
