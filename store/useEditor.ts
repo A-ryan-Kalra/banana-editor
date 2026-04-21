@@ -1,3 +1,4 @@
+import { ToolType } from "@/lib/constants";
 import { FileUIPart } from "ai";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
@@ -10,6 +11,8 @@ type EditorState = {
   showHistory: boolean;
   isLoading: boolean;
   userFiles: FileUIPart[];
+  selectedTool: ToolType;
+  setSelectedTool: (tool: ToolType) => void;
   setUserFiles: (files: FileUIPart[]) => void;
   setIsLoading: (loading: boolean) => void;
   setShowHistory: () => void;
@@ -27,10 +30,15 @@ type EditorState = {
   applyFilter: (prompt: string) => void;
   applyExpansion: (aspectRatio: string) => void;
 };
+
 export const useEditorStore = create<EditorState>()(
   devtools((set, get) => ({
     image: null,
     isLoading: false,
+    selectedTool: ToolType.MOVE,
+    setSelectedTool: (tool: ToolType) => {
+      set({ selectedTool: tool });
+    },
     userFiles: [],
     showHistory: true,
     history: [],
