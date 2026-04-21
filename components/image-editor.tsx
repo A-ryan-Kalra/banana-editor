@@ -17,7 +17,8 @@ function ImageEditor() {
   const startPositionRef = useRef<Point>(null);
 
   const draw = useCallback(() => {
-    const ctx = canvasRef.current?.getContext("2d");
+    if (!canvasRef.current) return;
+    const ctx = canvasRef.current.getContext("2d");
     if (!ctx || !imgRef.current) return;
 
     ctx.clearRect(0, 0, canvasRef.current!.width, canvasRef.current!.height);
@@ -27,16 +28,16 @@ function ImageEditor() {
     ctx.save();
 
     const overlayCanvas = overlayCanvasRef.current;
-
     if (!overlayCanvas || !maskCanvaskRef.current) return;
 
-    const overlayCtx = overlayCanvas.getContext("2d");
+    const overlayCtx = overlayCanvas?.getContext("2d");
     if (!overlayCtx) return;
 
-    overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas.height);
-    overlayCtx.drawImage(maskCanvaskRef.current, 0, 0);
-    // Change white color to red (highlight)
+    overlayCtx.clearRect(0, 0, overlayCanvas.width, overlayCanvas?.height);
 
+    overlayCtx.drawImage(maskCanvaskRef.current, 0, 0);
+
+    // Change white color to red (highlight)
     const imageData = overlayCtx.getImageData(
       0,
       0,
@@ -44,21 +45,24 @@ function ImageEditor() {
       overlayCanvas.height,
     );
 
-    // Converting white strokes to red
     const data = imageData.data;
-    for (let i = 0; i <= data.length; i += 4) {
+
+    for (let i = 0; i < data.length; i += 4) {
+      // if white side
       if (data[i] > MASK_WHITE_THRESHOLD) {
-        data[i] = 255; //red
-        data[i + 1] = 0; //green
-        data[i + 2] = 0; //blue
-        data[i + 3] = 180; // alpha
+        data[i] = 255; // red
+        data[i + 1] = 0; // green
+        data[i + 2] = 0; // blue
+        data[i + 3] = 100; // alpha
       } else {
-        data[i + 3] = 0; // Transparent
+        // if black side
+        data[i + 3] = 0; // full transparent
       }
     }
 
     overlayCtx.putImageData(imageData, 0, 0);
     ctx.drawImage(overlayCanvas, 0, 0);
+
     ctx.restore();
   }, []);
 
@@ -74,7 +78,7 @@ function ImageEditor() {
       canvasRef.current!.height = img.naturalHeight;
 
       //prepeate initial mask
-      // maskCanvaskRef.current = document.createElement("canvas");
+      maskCanvaskRef.current = document.createElement("canvas");
       maskCanvaskRef.current.width = img.width;
       maskCanvaskRef.current.height = img.height;
 
@@ -108,7 +112,7 @@ function ImageEditor() {
     const pos = getPointerPos(e);
     startPositionRef.current = pos;
 
-    if (selectedTool === ToolType.BRUSH || ToolType.MOVE) {
+    if (selectedTool === ToolType.BRUSH || selectedTool === ToolType.ERASER) {
       updateMask(pos, pos);
     }
   };
@@ -163,7 +167,6 @@ function ImageEditor() {
       draw();
 
       const ctx = canvasRef.current.getContext("2d");
-
       if (ctx) {
         ctx.save();
         const w = currentPosition.x - startPosition.x;
@@ -214,7 +217,7 @@ function ImageEditor() {
         className="max-w-full max-h-full"
       ></canvas>
       {/* <canvas ref={overlayCanvasRef} className="max-w-full max-h-full"></canvas> */}
-      <canvas ref={maskCanvaskRef} className="max-w-full max-h-full"></canvas>
+      {/* <canvas ref={maskCanvaskRef} className="max-w-full max-h-full"></canvas> */}
       {/* <NextImage width={500} height={500} src={mask as string} alt="" /> */}
     </div>
   );

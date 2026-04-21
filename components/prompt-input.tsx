@@ -129,8 +129,6 @@ export const AIPromptInput = () => {
     setStatus("submitted");
     generateEdit({ prompt: message.text, userFiles: message.files });
 
-    console.log("Submitting message:", message);
-
     setTimeout(() => {
       setStatus("streaming");
     }, SUBMITTING_TIMEOUT);
