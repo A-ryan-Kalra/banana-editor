@@ -3,6 +3,7 @@ import { useEditorStore } from "@/store/useEditor";
 import { Point } from "@/types";
 import NextImage from "next/image";
 import React, { useCallback, useEffect, useRef } from "react";
+import { Tool } from "./ai-elements/tool";
 
 const MASK_WHITE_THRESHOLD = 10;
 
@@ -73,7 +74,7 @@ function ImageEditor() {
       canvasRef.current!.height = img.naturalHeight;
 
       //prepeate initial mask
-      maskCanvaskRef.current = document.createElement("canvas");
+      // maskCanvaskRef.current = document.createElement("canvas");
       maskCanvaskRef.current.width = img.width;
       maskCanvaskRef.current.height = img.height;
 
@@ -147,23 +148,55 @@ function ImageEditor() {
   };
 
   const startMoving = (e: React.PointerEvent) => {
-    if (!isDrawingRef.current) return;
+    if (!isDrawingRef.current || !canvasRef.current) return;
     const startPosition = startPositionRef.current;
     if (!startPosition) return;
     e.preventDefault();
 
     const currentPosition = getPointerPos(e);
 
-    if (selectedTool === ToolType.BRUSH || ToolType.ERASER) {
+    if (selectedTool === ToolType.BRUSH || selectedTool === ToolType.ERASER) {
       updateMask(startPosition, currentPosition);
       startPositionRef.current = currentPosition;
-    }
+      draw();
+    } else if (selectedTool === ToolType.RECTANGLE) {
+      draw();
 
-    draw();
+      const ctx = canvasRef.current.getContext("2d");
+
+      if (ctx) {
+        ctx.save();
+        const w = currentPosition.x - startPosition.x;
+        const h = currentPosition.y - startPosition.y;
+
+        ctx.fillStyle = "rgba(255,0,0,0.4)";
+        ctx.fillRect(startPosition.x, startPosition.y, w, h);
+
+        ctx.restore();
+      }
+    }
   };
 
-  const endDrawing = () => {
+  const endDrawing = (e: React.PointerEvent) => {
     isDrawingRef.current = false;
+
+    if (selectedTool === ToolType.RECTANGLE) {
+      const endPos = getPointerPos(e);
+      const startPos = startPositionRef.current;
+      if (!startPos) return;
+
+      const ctx = maskCanvaskRef.current?.getContext("2d");
+
+      if (ctx) {
+        ctx.fillStyle = "white";
+        const w = endPos.x - startPos.x;
+        const h = endPos.y - startPos.y;
+
+        if (Math.abs(w) > 0 && Math.abs(h) > 0) {
+          ctx.fillRect(startPos.x, startPos.y, w, h);
+        }
+      }
+    }
 
     // prepare the mask to be base64 (dataurl)
     if (!maskCanvaskRef.current || selectedTool !== ToolType.BRUSH) return;
@@ -181,7 +214,7 @@ function ImageEditor() {
         className="max-w-full max-h-full"
       ></canvas>
       {/* <canvas ref={overlayCanvasRef} className="max-w-full max-h-full"></canvas> */}
-      {/* <canvas ref={maskCanvaskRef} className="max-w-full max-h-full"></canvas> */}
+      <canvas ref={maskCanvaskRef} className="max-w-full max-h-full"></canvas>
       {/* <NextImage width={500} height={500} src={mask as string} alt="" /> */}
     </div>
   );
