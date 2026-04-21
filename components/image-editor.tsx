@@ -172,7 +172,7 @@ function ImageEditor() {
   };
 
   return (
-    <div className="flex items-center flex-col overflow-auto justify-center w-full h-full">
+    <div className="flex items-center flex-col justify-center w-full h-full">
       <canvas
         onPointerDown={startDrawing}
         onPointerMove={startMoving}
@@ -182,7 +182,7 @@ function ImageEditor() {
       ></canvas>
       {/* <canvas ref={overlayCanvasRef} className="max-w-full max-h-full"></canvas> */}
       {/* <canvas ref={maskCanvaskRef} className="max-w-full max-h-full"></canvas> */}
-      <NextImage width={500} height={500} src={mask as string} alt="" />
+      {/* <NextImage width={500} height={500} src={mask as string} alt="" /> */}
     </div>
   );
 }

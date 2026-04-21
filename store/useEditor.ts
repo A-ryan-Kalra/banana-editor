@@ -27,6 +27,7 @@ type EditorState = {
     prompt: string;
     userFiles?: FileUIPart[];
     aspectRatio?: string;
+    mask?: string;
   }) => Promise<void>;
   setPrompt: (prompt: string) => void;
   undo: () => void;
@@ -109,8 +110,26 @@ perspective. The transition must be invisible. Do not alter the style or content
     setHistory: (history: string[]) => set({ history }),
     generateEdit: async (props) => {
       const state = get();
-
       state.setIsLoading(true);
+      const finalPrompt = `
+    TASK: Professional Image In-painting / Generative Fill.
+    ROLE: Expert Photo Retoucher.
+
+    INPUT DATA EXPLANATION:
+    - You have received a primary image and a corresponding mask image.
+    - The mask defines the precise editing region.
+    - WHITE pixels in the mask indicate the area where you must apply the user's instruction.
+    - BLACK pixels in the mask must remain exactly as they are in the original image.
+
+    USER GOAL:
+    "${state.prompt}"
+
+    EXECUTION GUIDELINES (CRITICAL):
+    1. IF REMOVING/ERASING: If the user asks to "remove", "erase", or "delete" an object, you MUST perform "Background Reconstruction". Analyze the surrounding background (wall, floor, nature) and seamlessly extend it over the masked area to hide the object.
+    2. IF CHANGING/REPLACING: If the user asks to add or change something, generate the new object strictly within the white mask, matching the scene's lighting and perspective.
+    3. SEAMLESS INTEGRATION: The new content generated inside the white masked area must perfectly match the surrounding environment's perspective, lighting direction, shadows, and color grading.
+    4. TEXTURE MATCHING: Replicate the exact film grain, noise level, and sharpness of the original photo to prevent a "pasted-on" look. The transition at the mask boundary must be invisible.
+    5. STRICT ISOLATION: Do not modify any pixels outside the designated white masked area under any circumstances`;
 
       try {
         const res = await fetch("/api/edit-image", {
@@ -120,7 +139,9 @@ perspective. The transition must be invisible. Do not alter the style or content
           },
           body: JSON.stringify({
             imageBase64: state.image,
+            maskBase64: state.mask,
             ...props,
+            prompt: finalPrompt, // override prompt
           }),
         });
 
