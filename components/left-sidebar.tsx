@@ -35,6 +35,7 @@ export const LeftSidebar = () => {
     selectedTool,
     setBrushSize,
     brushSize,
+    applyAiRefreshment,
   } = useEditorStore();
 
   return (
@@ -139,15 +140,23 @@ export const LeftSidebar = () => {
                       icon={Delete}
                       label={"Remove Background"}
                       // desc={"clear background"}
-                      onClick={() => {}}
-                      disabled={true}
+                      onClick={() => {
+                        applyAiRefreshment(
+                          "Remove the background and return a transparent background with precise subject cutout.",
+                        );
+                      }}
+                      disabled={isLoading}
                     />
                     <GridItem
                       icon={Sparkles}
                       label={"AI Refreshment"}
                       desc={""}
-                      onClick={() => {}}
-                      disabled={true}
+                      onClick={() => {
+                        applyAiRefreshment(
+                          "Recreate this image with a clean, modern aesthetic, improved colors, soft lighting, and enhanced detail while maintaining the same composition.",
+                        );
+                      }}
+                      disabled={isLoading}
                     />
                   </div>
                 </AccordionContent>

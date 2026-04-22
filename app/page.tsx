@@ -10,6 +10,7 @@ import { RightSidebar } from "@/components/right-sidebar";
 import { ChangeEvent, useRef } from "react";
 import { useEditorStore } from "@/store/useEditor";
 import ImageEditor from "@/components/image-editor";
+import { Toaster } from "sonner";
 
 export default function Home() {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -33,6 +34,7 @@ export default function Home() {
   return (
     <>
       <div className="w-full h-dvh flex flex-col overflow-hidden">
+        <Toaster />
         <input
           ref={fileRef}
           onChange={handleImageUpload}

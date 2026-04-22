@@ -2,6 +2,7 @@ import { ToolType } from "@/lib/constants";
 import { FileUIPart } from "ai";
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
+import { toast } from "sonner";
 
 type EditorState = {
   image: string | null;
@@ -16,6 +17,7 @@ type EditorState = {
   userFiles: FileUIPart[];
   selectedTool: ToolType;
   setMask: (mask: string) => void;
+  applyAiRefreshment: (prompt: string) => void;
   setSelectedTool: (tool: ToolType) => void;
   setUserFiles: (files: FileUIPart[]) => void;
   setIsLoading: (loading: boolean) => void;
@@ -52,6 +54,12 @@ export const useEditorStore = create<EditorState>()(
     history: [],
     historyIndex: 0,
     prompt: "",
+    applyAiRefreshment: async (prompt) => {
+      const state = get();
+      if (!state.image) return;
+
+      state.generateEdit({ prompt });
+    },
     applyExpansion: async (aspectRatio: string) => {
       const state = get();
       if (!state.image) return;
@@ -146,6 +154,9 @@ perspective. The transition must be invisible. Do not alter the style or content
         });
 
         if (!res.ok) {
+          toast("Failed to generate.", {
+            description: "Something went wrong.",
+          });
           throw new Error("Failed to generate.");
         }
         const data = await res.json();
@@ -156,7 +167,8 @@ perspective. The transition must be invisible. Do not alter the style or content
           historyIndex: clonedHistory.length - 1,
           isLoading: false,
         }));
-      } catch (error) {
+        //@typescript-eslint/no-explicit-any
+      } catch (error: Error | any) {
         state.setIsLoading(false);
         console.error(error);
       }
