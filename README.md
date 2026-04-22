@@ -1,36 +1,92 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+> [!NOTE]
+> Currently in development
 
-## Getting Started
+# 🎨 Bana Editor
 
-First, run the development server:
+Bana Editor is an AI-powered image editing platform that allows users to generate, enhance, and transform images using simple prompts and intelligent editing tools.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Originally inspired from **Nano Bana**, the project evolved into a more powerful and feature-rich editor — now known as **Bana Editor**.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🚀 Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 🧠 AI Image Generation
 
-## Learn More
+- Generate images using natural language prompts
+- Powered by advanced generative AI models
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 🎭 AI Filters
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Apply creative styles to your images instantly:
 
-## Deploy on Vercel
+- Toonify
+- Ghibli Style
+- Cyberpunk
+- Oil Painting
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 📐 AI Expansion (Aspect Ratio Resize)
+
+Expand images intelligently into different aspect ratios:
+
+- Instagram Feed **[1:1]**
+- Youtube / video **[16:9]**
+- Classic Camera **[4:3]**
+- DSLR / Print **[3:2]**
+- Ultrawide **[21:9]**
+- Tiktok / Reels **[9:16]**
+- Insta Portrait **[2:3]**
+- Pinterest **[4:5]**
+
+---
+
+### ✂️ AI Editing Tools
+
+- Remove Background
+- AI Refreshment (enhance & regenerate image details)
+
+---
+
+## 🛠️ Tech Stack
+
+- **Frontend & Framework:** Next.js
+- **State Management:** Zustand
+- **AI Model:** Gemini 3 Pro
+- **Image Generation:** Google GenAI APIs
+
+---
+
+## ⚙️ How It Works
+
+1. Enter a prompt or upload an image
+2. Choose a feature (generate, filter, expand, edit)
+3. AI processes the request in real-time
+4. Get enhanced or newly generated output instantly
+
+---
+
+## 🌟 Highlights
+
+- Real-time AI image transformations
+- Multiple editing workflows in one platform
+- Clean and scalable architecture
+- Fast and responsive UI
+
+---
+
+## 📌 Future Improvements
+
+- More AI filters and styles
+- Layer-based editing
+- Undo/Redo history
+- Export in multiple formats
+
+---
+
+## 💡 Inspiration
+
+Inspired by modern AI image editors and the idea of making powerful editing tools accessible through simple prompts.
