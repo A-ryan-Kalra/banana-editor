@@ -8,7 +8,7 @@ import { Download, History, Redo, Undo, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/store/useEditor";
 
-function Navbar() {
+export const Navbar = () => {
   const { undo, redo, historyIndex, history, setShowHistory, image } =
     useEditorStore();
 
@@ -115,5 +115,4 @@ function Navbar() {
       </div>
     </header>
   );
-}
-export default Navbar;
+};
