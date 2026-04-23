@@ -1,16 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { Navbar } from "@/components/navbar";
+import { Navbar } from "@/components/Navbar";
+
 import { Button } from "@/components/ui/button";
-import { LeftSidebar } from "@/components/left-sidebar";
+import { LeftSidebar } from "@/components/LeftSidebar";
 import ImageGenerationLoading from "@/components/image-generation";
-import { AIPromptInput } from "@/components/prompt-input";
-import { RightSidebar } from "@/components/right-sidebar";
+import { AIPromptInput } from "@/components/PromptInput";
+import { RightSidebar } from "@/components/RightSidebar";
 import { ChangeEvent, useRef } from "react";
 import { useEditorStore } from "@/store/useEditor";
-import ImageEditor from "@/components/image-editor";
+import ImageEditor from "@/components/ImageEditor";
 import { Toaster } from "sonner";
+import AlertDialogDemo from "@/components/AlertDialog";
 
 export default function Home() {
   const fileRef = useRef<HTMLInputElement>(null);
@@ -43,6 +45,7 @@ export default function Home() {
           className="hidden"
         />
         <Navbar />
+        <AlertDialogDemo />
         <div className="flex-1 flex min-h-0 overflow-hidden">
           {/* LEFT COLUMN */}
           <LeftSidebar />
