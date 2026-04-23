@@ -140,6 +140,7 @@ perspective. The transition must be invisible. Do not alter the style or content
     5. STRICT ISOLATION: Do not modify any pixels outside the designated white masked area under any circumstances`;
 
       try {
+        const apiKey = localStorage.getItem("api_key");
         const res = await fetch("/api/edit-image", {
           method: "POST",
           headers: {
@@ -150,6 +151,7 @@ perspective. The transition must be invisible. Do not alter the style or content
             ...(state.mask && { maskBase64: state.mask }),
             ...props,
             prompt: state.mask ? finalPrompt : props.prompt, // override prompt
+            apiKey,
           }),
         });
 
