@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Navbar } from "@/components/Navbar";
+import { Navbar } from "@/components/Navbar1";
 import { Button } from "@/components/ui/button";
 import { LeftSidebar } from "@/components/LeftSidebar";
 import ImageGenerationLoading from "@/components/image-generation";
@@ -9,7 +9,7 @@ import { AIPromptInput } from "@/components/PromptInput";
 import { RightSidebar } from "@/components/RightSidebar";
 import { ChangeEvent, useRef } from "react";
 import { useEditorStore } from "@/store/useEditor";
-import ImageEditor from "@/components/ImageEditor";
+import ImageEditor from "@/components/ImageEditorPG";
 import { Toaster } from "sonner";
 import AlertDialogDemo from "@/components/AlertDialog";
 
