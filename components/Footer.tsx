@@ -19,7 +19,7 @@ export function Footer() {
       </div>
       <p className="text-neutral-500 text-sm">Built with 💻</p>
       <p className="text-neutral-500 text-sm">
-        Copyright © 2024 Banana Editor.
+        Copyright © {new Date().getFullYear()} Banana Editor.
       </p>
     </footer>
   );
