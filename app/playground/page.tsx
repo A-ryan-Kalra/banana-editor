@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Navbar } from "@/components/Navbar1";
+
 import { Button } from "@/components/ui/button";
 import { LeftSidebar } from "@/components/LeftSidebar";
 import ImageGenerationLoading from "@/components/image-generation";
@@ -12,6 +12,7 @@ import { useEditorStore } from "@/store/useEditor";
 import ImageEditor from "@/components/ImageEditorPG";
 import { Toaster } from "sonner";
 import AlertDialogDemo from "@/components/AlertDialog";
+import { Navbar } from "@/components/NavbarPG";
 
 export default function Home() {
   const fileRef = useRef<HTMLInputElement>(null);
