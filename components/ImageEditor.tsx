@@ -1,9 +1,8 @@
 import { ToolType } from "@/lib/constants";
 import { useEditorStore } from "@/store/useEditor";
 import { Point } from "@/types";
-import NextImage from "next/image";
+
 import React, { useCallback, useEffect, useRef } from "react";
-import { Tool } from "./ai-elements/tool";
 
 const MASK_WHITE_THRESHOLD = 10;
 

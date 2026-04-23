@@ -205,8 +205,8 @@ export function highlightCode(
 
       const tokenized: TokenizedCode = {
         tokens: result.tokens,
-        fg: result.fg,
-        bg: result.bg,
+        fg: result.fg as string,
+        bg: result.bg as string,
       };
 
       // Cache the result
@@ -228,6 +228,14 @@ export function highlightCode(
 
   return null;
 }
+
+const getCachedHighlight = (
+  code: string,
+  language: BundledLanguage,
+): TokenizedCode | null => {
+  const tokensCacheKey = getTokensCacheKey(code, language);
+  return tokensCache.get(tokensCacheKey) ?? null;
+};
 
 // Line number styles using CSS counters
 const LINE_NUMBER_CLASSES = cn(
@@ -297,6 +305,7 @@ const CodeBlockBody = memo(
     prevProps.showLineNumbers === nextProps.showLineNumbers &&
     prevProps.className === nextProps.className,
 );
+CodeBlockBody.displayName = "CodeBlockBody";
 
 export const CodeBlockContainer = ({
   className,
@@ -376,19 +385,35 @@ export const CodeBlockContent = ({
 }) => {
   // Memoized raw tokens for immediate display
   const rawTokens = useMemo(() => createRawTokens(code), [code]);
-
-  // Try to get cached result synchronously, otherwise use raw tokens
-  const [tokenized, setTokenized] = useState<TokenizedCode>(
-    () => highlightCode(code, language) ?? rawTokens,
+  const cacheKey = useMemo(() => getTokensCacheKey(code, language), [code, language]);
+  const cachedTokenized = useMemo(
+    () => getCachedHighlight(code, language),
+    [code, language],
   );
 
-  useEffect(() => {
-    // Reset to raw tokens when code changes (shows current code, not stale tokens)
-    setTokenized(highlightCode(code, language) ?? rawTokens);
+  const [asyncTokenized, setAsyncTokenized] = useState<{
+    key: string;
+    result: TokenizedCode;
+  } | null>(null);
 
+  useEffect(() => {
     // Subscribe to async highlighting result
-    highlightCode(code, language, setTokenized);
-  }, [code, language, rawTokens]);
+    let isActive = true;
+    highlightCode(code, language, (result) => {
+      if (isActive) {
+        setAsyncTokenized({ key: cacheKey, result });
+      }
+    });
+
+    return () => {
+      isActive = false;
+    };
+  }, [code, language, cacheKey]);
+
+  const tokenized =
+    asyncTokenized?.key === cacheKey
+      ? asyncTokenized.result
+      : cachedTokenized ?? rawTokens;
 
   return (
     <div className="relative overflow-auto">

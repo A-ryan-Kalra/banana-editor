@@ -21,9 +21,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import GridItem from "@/components/grid-item";
+import GridItem from "@/components/GridItem";
 import { filters, ratios, ToolType } from "@/lib/constants";
-import { ToolButton } from "@/components//tool-button";
+import { ToolButton } from "@/components/ToolButton";
 import { useEditorStore } from "@/store/useEditor";
 
 export const LeftSidebar = () => {

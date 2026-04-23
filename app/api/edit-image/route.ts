@@ -13,10 +13,15 @@ function cleanBase64Image(dataUrl: string): string {
 }
 
 export async function POST(request: Request) {
-  const { imageBase64, prompt, userFiles, aspectRatio, maskBase64 } =
+  const { imageBase64, prompt, userFiles, aspectRatio, maskBase64, apiKey } =
     await request.json();
 
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const aiApiKey = apiKey || process.env.GEMINI_API_KEY;
+  if (!aiApiKey) {
+    return NextResponse.json({ message: "API key is missing." }, { status: 400 });
+  }
+
+  const ai = new GoogleGenAI({ apiKey: aiApiKey });
 
   const parts = [
     {

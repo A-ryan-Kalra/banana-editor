@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Download, History, Redo, Undo, Upload, X } from "lucide-react";
+import { Download, History, Redo, Undo, Upload } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { useEditorStore } from "@/store/useEditor";
