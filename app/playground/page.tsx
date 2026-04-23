@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
-
 import { Button } from "@/components/ui/button";
 import { LeftSidebar } from "@/components/LeftSidebar";
 import ImageGenerationLoading from "@/components/image-generation";
