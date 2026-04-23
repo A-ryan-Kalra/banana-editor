@@ -147,9 +147,9 @@ perspective. The transition must be invisible. Do not alter the style or content
           },
           body: JSON.stringify({
             imageBase64: state.image,
-            maskBase64: state.mask,
+            ...(state.mask && { maskBase64: state.mask }),
             ...props,
-            prompt: finalPrompt, // override prompt
+            prompt: state.mask ? finalPrompt : props.prompt, // override prompt
           }),
         });
 
@@ -166,6 +166,7 @@ perspective. The transition must be invisible. Do not alter the style or content
           history: clonedHistory,
           historyIndex: clonedHistory.length - 1,
           isLoading: false,
+          mask: "",
         }));
         //@typescript-eslint/no-explicit-any
       } catch (error: Error | any) {
