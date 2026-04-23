@@ -16,11 +16,11 @@ function AlertDialogDemo() {
   const [key, setKey] = useState("");
   const [open, setOpen] = useState(() => {
     const storedKey =
-      typeof window !== "undefined" ? localStorage.getItem("api_key") : null;
+      typeof window !== "undefined" ? sessionStorage.getItem("api_key") : null;
     return !storedKey;
   });
   // useEffect(() => {
-  //   const storedKey = localStorage.getItem("api_key");
+  //   const storedKey = sessionStorage.getItem("api_key");
   //   if (!storedKey) {
   //     const timer = setTimeout(() => setOpen(true), 0);
   //     return () => clearTimeout(timer);
@@ -29,7 +29,7 @@ function AlertDialogDemo() {
 
   const handleSubmit = () => {
     if (key.trim()) {
-      localStorage.setItem("api_key", key.trim());
+      sessionStorage.setItem("api_key", key.trim());
       setOpen(false);
     }
   };
