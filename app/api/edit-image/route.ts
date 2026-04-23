@@ -18,7 +18,10 @@ export async function POST(request: Request) {
 
   const aiApiKey = apiKey || process.env.GEMINI_API_KEY;
   if (!aiApiKey) {
-    return NextResponse.json({ message: "API key is missing." }, { status: 400 });
+    return NextResponse.json(
+      { message: "API key is missing." },
+      { status: 400 },
+    );
   }
 
   const ai = new GoogleGenAI({ apiKey: aiApiKey });
