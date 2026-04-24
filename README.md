@@ -7,9 +7,21 @@ Originally inspired from **Nano Bana**, the project evolved into a more powerful
 ---
 
 
+
 ## Demo
 
-https://github.com/user-attachments/assets/71df4340-f996-46fb-85ea-faf702560867
+<table align="center"> 
+  <tr>
+    <td><video width="250" src="https://github.com/user-attachments/assets/e8ad2a84-376c-4a7e-a8c9-a33f8843cef2"/></td>    
+    <td><video width="250" src="https://github.com/user-attachments/assets/521fe0a2-0c17-4f6e-9003-a7ec2bb2503f"/></td>
+    <td><video width="250" src="https://github.com/user-attachments/assets/9536780d-6bc8-48c6-8c1d-fdce15874831"/></td>
+   
+  </tr>
+  <tr>
+    <td><video width="250" src="https://github.com/user-attachments/assets/fefca9fe-d76d-41f0-8640-94b0706ddc50"/></td>
+    <td><video width="250" src="https://github.com/user-attachments/assets/b4ce8cde-6cab-4485-a1ff-687a7bda4a22"/></td>
+  </tr>
+</table>
 
 ---
 
