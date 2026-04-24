@@ -40,9 +40,6 @@ export function Header() {
             Banana Editor
           </span>
         </div>
-        {/* <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/10 text-white/70">
-          1.0
-        </span> */}
       </div>
       <div className="flex gap-x-2 p-2">
         <Link
@@ -50,16 +47,23 @@ export function Header() {
           className="flex items-center gap-2 px-3 py-1.5 text-sm text-white bg-white/10 hover:bg-white/20 transition-colors rounded-full border border-white/5"
         >
           <PlaySquare className="w-4 h-4" />
-          <span>Playground</span>
+          <span className="hidden md:inline">Playground</span>
         </Link>
 
         <Link
-          href="https://github.com/A-ryan-Kalra/banana-editor-rdm"
+          href="https://github.com/A-ryan-Kalra/banana-editor"
           target="_blank"
           className="flex items-center gap-2 px-3 py-1.5 text-sm text-white bg-white/10 hover:bg-white/20 transition-colors rounded-full border border-white/5"
         >
           <GithubIcon className="w-4 h-4" />
-          {/* <span>Star us on GitHub</span> */}
+        </Link>
+
+        <Link
+          href="https://ko-fi.com/support_ak"
+          target="_blank"
+          className="flex items-center gap-2 px-3 py-1.5 text-sm text-white bg-white/10 hover:bg-white/20 transition-colors rounded-full border border-white/5"
+        >
+          <span className="kofi" />
         </Link>
       </div>
     </header>
