@@ -8,7 +8,7 @@ Originally inspired from **Nano Bana**, the project evolved into a more powerful
 
 
 
-## Demo
+## 📹 Demo
 
 <table align="center"> 
   <tr>
@@ -23,7 +23,11 @@ Originally inspired from **Nano Bana**, the project evolved into a more powerful
   </tr>
 </table>
 
+<br/>
+
 ---
+
+<br/>
 
 ## 🚀 Features
 
