@@ -28,8 +28,8 @@ Apply creative styles to your images instantly:
 
 | Titles            | Images           | 
 | -                 | :-:              |
-|  Toonify          |  <img width="429" height="618" alt="Screenshot 2026-04-24 at 2 27 29 PM" src="https://github.com/user-attachments/assets/08c60511-124f-438a-8fac-8bb84a5491ae" />    |           
-|  Ghibli Style     | <img width="429" height="618" alt="Screenshot 2026-04-24 at 2 26 57 PM" src="https://github.com/user-attachments/assets/a5979bff-f710-4017-8db7-10167e1aef0e" />     | 
+|  Toonify          |  <img width="429" height="550" alt="Screenshot 2026-04-24 at 2 27 29 PM" src="https://github.com/user-attachments/assets/08c60511-124f-438a-8fac-8bb84a5491ae" />    |           
+|  Ghibli Style     | <img width="429" height="500" alt="Screenshot 2026-04-24 at 2 26 57 PM" src="https://github.com/user-attachments/assets/a5979bff-f710-4017-8db7-10167e1aef0e" />     | 
 |  Cyberpunk        | <img width="429" height="618" alt="Screenshot 2026-04-24 at 2 27 56 PM" src="https://github.com/user-attachments/assets/78e5cd65-4673-4031-9c8d-50b29c789023" />     |     
 |  Oil Painting     | <img width="429" height="618" alt="Screenshot 2026-04-24 at 2 28 16 PM" src="https://github.com/user-attachments/assets/7f01b129-9519-4ab0-8623-ec9b0a7a52f4" />     |           
 
@@ -109,6 +109,12 @@ npm run dev
 - Layer-based editing
 - Undo/Redo history
 - Export in multiple formats
+
+---
+
+## Donation
+
+[<img width="672" height="356" alt="image" src="https://github.com/user-attachments/assets/f177ac62-cf34-4375-b80f-795fccc07af6" />](https://ko-fi.com/support_ak)
 
 ---
 
