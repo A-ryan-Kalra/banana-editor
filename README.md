@@ -81,8 +81,6 @@ Expand images intelligently into different aspect ratios:
 
 ---
 
----
-
 ## 📦 Installation
 
 ```bash
