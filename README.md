@@ -121,3 +121,12 @@ npm run dev
 ## 💡 Inspiration
 
 Inspired by modern AI image editors and the idea of making powerful editing tools accessible through simple prompts.
+
+---
+
+
+<div align="center">
+  <br>
+Made with ❤️ <br>
+Aryan Kalra
+</div>
