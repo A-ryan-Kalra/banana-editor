@@ -1,11 +1,15 @@
-> [!NOTE]
-> Currently in development
-
-# 🎨 Bana Editor
+# 🎨 Banana Editor🍌
 
 Bana Editor is an AI-powered image editing platform that allows users to generate, enhance, and transform images using simple prompts and intelligent editing tools.
 
 Originally inspired from **Nano Bana**, the project evolved into a more powerful and feature-rich editor — now known as **Bana Editor**.
+
+---
+
+
+## Demo
+
+https://github.com/user-attachments/assets/71df4340-f996-46fb-85ea-faf702560867
 
 ---
 
@@ -22,10 +26,13 @@ Originally inspired from **Nano Bana**, the project evolved into a more powerful
 
 Apply creative styles to your images instantly:
 
-- Toonify
-- Ghibli Style
-- Cyberpunk
-- Oil Painting
+| Titles            | Images           | 
+| -                 | :-:              |
+|  Toonify          |  <img width="429" height="550" alt="Screenshot 2026-04-24 at 2 27 29 PM" src="https://github.com/user-attachments/assets/08c60511-124f-438a-8fac-8bb84a5491ae" />    |           
+|  Ghibli Style     | <img width="429" height="500" alt="Screenshot 2026-04-24 at 2 26 57 PM" src="https://github.com/user-attachments/assets/a5979bff-f710-4017-8db7-10167e1aef0e" />     | 
+|  Cyberpunk        | <img width="429" height="618" alt="Screenshot 2026-04-24 at 2 27 56 PM" src="https://github.com/user-attachments/assets/78e5cd65-4673-4031-9c8d-50b29c789023" />     |     
+|  Oil Painting     | <img width="429" height="618" alt="Screenshot 2026-04-24 at 2 28 16 PM" src="https://github.com/user-attachments/assets/7f01b129-9519-4ab0-8623-ec9b0a7a52f4" />     |           
+
 
 ---
 
@@ -60,6 +67,24 @@ Expand images intelligently into different aspect ratios:
 
 ---
 
+---
+
+## 📦 Installation
+
+```bash
+# Clone the repo
+git clone https://github.com/A-ryan-Kalra/banana-editor
+cd banana-editor
+
+# Install dependencies
+npm install
+
+# Run the app
+npm run dev
+```
+
+---
+
 ## ⚙️ How It Works
 
 1. Enter a prompt or upload an image
@@ -84,6 +109,12 @@ Expand images intelligently into different aspect ratios:
 - Layer-based editing
 - Undo/Redo history
 - Export in multiple formats
+
+---
+
+## Donation
+
+[<img width="672" height="356" alt="image" src="https://github.com/user-attachments/assets/f177ac62-cf34-4375-b80f-795fccc07af6" />](https://ko-fi.com/support_ak)
 
 ---
 
